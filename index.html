@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Linh Vu portfolio</title>
+<meta name="description" content="Interactive creative portfolio of Linh Vu, a content and media creative in Hanoi.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Linh Vu portfolio">
+<meta property="og:description" content="Interactive creative portfolio of Linh Vu, a content and media creative in Hanoi.">
+<meta property="og:url" content="https://linhvuuu79.github.io/">
+<meta property="og:image" content="https://linhvuuu79.github.io/img/preview.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Jim+Nightshade&family=League+Spartan:wght@700&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="style.css" rel="stylesheet"></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink" x="-3%" y="-10%" width="106%" height="120%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5"/><feGaussianBlur stdDeviation="1.25"/><feComponentTransfer><feFuncA type="linear" slope="7" intercept="-2.9"/></feComponentTransfer></filter><filter id="ink-s" x="-3%" y="-10%" width="106%" height="120%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".16" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale=".9"/><feGaussianBlur stdDeviation=".7"/><feComponentTransfer><feFuncA type="linear" slope="5" intercept="-1.8"/></feComponentTransfer></filter></svg>
+<div id="home">
+  <header class="top"></header>
+  <main id="stage"><canvas id="gl" aria-hidden="true"></canvas><div id="who"></div><div id="role"></div><div id="hot"></div></main>
+  <div id="folders"></div>
+  <footer></footer>
+</div>
+<dialog id="page" aria-label="Folder"><div class="top"></div><div id="sub"></div><div id="body" tabindex="-1"></div></dialog>
+<dialog id="box" aria-label="Enlarged picture"><img alt=""><p></p><div><button id="prev">previous</button><button id="next">next</button><button id="close">close</button></div></dialog>
+<script src="content.js"></script>
+<script src="pages.js"></script>
+<script src="app.js"></script>
+<script src="scene.js"></script>
+</body></html>
