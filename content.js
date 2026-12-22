@@ -10,8 +10,8 @@ const CONTENT = {
   signature: "Linh Vu",
   heading: ["Creative", "portfolio 26"],
   city: "hanoi",
-  roles: ["Brand", "Content", "Media"],
-  available: "available for freelance",   /* dòng nhỏ dưới Brand Content Media */
+  roles: ["Branding &", "Content", "Media"],
+  available: "available for freelance",   /* dòng nhỏ dưới Branding & Content Media */
   hint: ["[ click the charms ]", "[ tap the charms ]"],   /* gợi ý ở trang chủ: máy tính, điện thoại */
   email: "emlinh.work@gmail.com",
   phone: "+84 858 616 919",
@@ -32,9 +32,9 @@ const CONTENT = {
   /* ba món treo trên móc: mark là chữ trên món đó, name và note là chú thích hiện bên phải khi di chuột.
      Hình ba món lấy từ ảnh trong thư mục key nên đổi mark ở đây không đổi hình. */
   charms: {
-    contact: { mark: "CONTACT",   name: "contact",   note: "let's work together. email, phone, threads, tiktok" },
-    work:    { mark: "PORTFOLIO", name: "portfolio", note: "eight folders of work, numbers and pictures" },
-    about:   { mark: "ABOUT ME",  name: "about me",  note: "who i am outside of the files" }
+    contact: { mark: "CONTACT",   name: "contact",   note: "got a wild idea? i'm one message away" },
+    work:    { mark: "PORTFOLIO", name: "what i've done", note: "proof that i don't just scroll all day" },
+    about:   { mark: "ABOUT ME",  name: "about me",  note: "the human behind the keychain" }
   },
 
   about: {
