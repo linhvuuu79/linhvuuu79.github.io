@@ -11,6 +11,8 @@ const CONTENT = {
   heading: ["Creative", "portfolio 26"],
   city: "hanoi",
   roles: ["Brand", "Content", "Media"],
+  available: "available for freelance",   /* dòng nhỏ dưới Brand Content Media */
+  hint: ["[ click the charms ]", "[ tap the charms ]"],   /* gợi ý ở trang chủ: máy tính, điện thoại */
   email: "emlinh.work@gmail.com",
   phone: "+84 858 616 919",
   threads: { handle: "@cas.ieltsbuddy", url: "https://www.threads.net/@cas.ieltsbuddy" },
