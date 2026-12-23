@@ -4,7 +4,7 @@ const PREF = { sound: "on", size: "1", theme: "dark", lang: "en" };
 const ALLOW = { sound: ["on", "off"], size: ["0.9", "1", "1.15", "1.3"], theme: ["dark", "light"], lang: ["en", "vi"] };
 for (const k in PREF) try { const v = localStorage.getItem(k); if (ALLOW[k].includes(v)) PREF[k] = v; } catch {}
 /* t: dịch một câu theo content-vi.js; swap: dịch cả khối nội dung, chừa lại mã, link và đường dẫn ảnh */
-const t = s => PREF.lang === "vi" && Object.hasOwn(VIET, s) ? VIET[s] : s, KEEP = ["id", "skin", "url", "handle", "photo", "email", "phone"];
+const t = s => PREF.lang === "vi" && Object.hasOwn(VIET, s) ? VIET[s] : s, KEEP = ["id", "skin", "url", "handle", "photo", "email"];
 const swap = o => typeof o === "string" ? t(o) : Array.isArray(o) ? o.map(swap) : o && typeof o === "object" ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, KEEP.includes(k) ? v : swap(v)])) : o;
 let C = swap(CONTENT);
 const touch = matchMedia("(hover:none)").matches, $ = (s, e = document) => e.querySelector(s);
@@ -23,7 +23,8 @@ const proof = p => sheet("scan", pic(p), 1);
 const kit = (n, a) => `<div><h2>${n}</h2><div>${a.map(([t, i]) => `<div class="stick"><img src="${e(i)}" alt="">${e(t)}</div>`).join("")}</div></div>`;
 const list = a => `<div class="list">${a.map(i => `<div><h3>${e(i[0])}</h3><p>${e(i[1])}</p></div>`).join("")}</div>`;
 const RINGS = `<i class="rings" aria-hidden="true"><b></b><b></b><b></b></i>`;
-const ways = () => `<div class="ways"><button data-copy="${e(C.email)}"><small>${t("copy email")}</small>${e(C.email)}</button><button data-copy="${e(C.phone)}"><small>${t("copy phone")}</small>${e(C.phone)}</button><a href="${e(C.threads.url)}" target="_blank" rel="noopener"><small>threads</small>${e(C.threads.handle)}</a><a href="${e(C.tiktok.url)}" target="_blank" rel="noopener"><small>tiktok</small>${e(C.tiktok.handle)}</a></div>`;
+const LINKEDIN = `<svg class="in" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M2 0h20a2 2 0 0 1 2 2v20a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2zm1.6 9v11.4h3.5V9zM5.3 3.5a2 2 0 1 0 0 4.1 2 2 0 0 0 0-4.1zM9.3 9v11.4h3.5v-5.6c0-1.5.3-2.9 2.1-2.9s1.9 1.7 1.9 3v5.5h3.6v-6.2c0-3.1-.7-5.4-4.3-5.4-1.7 0-2.9.9-3.3 1.8V9z"/></svg>`;
+const ways = () => `<div class="ways"><button data-copy="${e(C.email)}"><small>${t("copy email")}</small>${e(C.email)}</button><a href="${e(C.linkedin.url)}" target="_blank" rel="noopener"><small>linkedin</small>${LINKEDIN}${e(C.linkedin.handle)}</a><a href="${e(C.threads.url)}" target="_blank" rel="noopener"><small>threads</small>${e(C.threads.handle)}</a><a href="${e(C.tiktok.url)}" target="_blank" rel="noopener"><small>tiktok</small>${e(C.tiktok.handle)}</a></div>`;
 /* một trang có nhiều phần: hàng nút nhảy tới từng phần, và tên lớn đầu mỗi phần */
 const jump = a => `<p class="jump">${a.map(([id, n]) => `<button data-part="${id}">${e(n)}</button>`).join("")}</p>`;
 const chap = (id, d, sub = "") => `<header class="chap" id="part-${id}"><h2>${e(d.title)}</h2>${sub}<p class="lead">${e(d.text)}</p></header>`;
@@ -74,7 +75,7 @@ const draw = () => {
   for (const b of hot.children) { const k = C.charms[b.dataset.to]; b.setAttribute("aria-label", `${k.name}: ${k.note}`); }
   const wide = Math.max(10, ...C.folders.flatMap(f => lines(f.name)).map(s => s.length));
   $("#folders").innerHTML = C.folders.map((f, i) => `<button class="folder ${f.skin}" data-to="${f.id}" style="--i:${i};--fs:${158 / wide}cqw"><img class="back" src="tex/${f.skin}-back.webp" alt=""><i class="insert"></i><i class="blank"></i><span class="snap"><img src="${e(f.photo)}" alt=""></span><img class="old" src="tex/ledger.webp" alt=""><img class="front" src="tex/${f.skin}-front.webp" alt=""><span class="name"><small>(0${i + 1})</small><strong>${lines(f.name).map(e).join("<br>")}</strong></span></button>`).join("");
-  $("#home footer").innerHTML = `<button data-copy="${e(C.email)}">${e(C.email)}</button><button data-copy="${e(C.phone)}">${e(C.phone)}</button>`;
+  $("#home footer").innerHTML = `<button data-copy="${e(C.email)}">${e(C.email)}</button><a href="${e(C.linkedin.url)}" target="_blank" rel="noopener" aria-label="LinkedIn: ${e(C.linkedin.handle)}">${LINKEDIN}${e(C.linkedin.handle)}</a>`;
   $("#prev").textContent = t("previous"); $("#next").textContent = t("next"); $("#close").textContent = t("close");
 };
 draw();

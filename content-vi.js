@@ -32,7 +32,7 @@ const VIET = {
   "hanoi": "hà nội",
   "currently open to work": "sẵn sàng nhận việc",
   "[ click the charms ]": "[ bấm vào móc khoá ]",
-  "[ tap the charms ]": "[ chạm vào móc khoá ]",
+  "[ tap the charms ]": "[ chạm móc khoá ]",
   "click to open": "bấm để mở",
   "tap again to open": "chạm lần nữa để mở",
   "my contact": "liên hệ mình",
@@ -157,7 +157,6 @@ const VIET = {
   "Let's work together": "Cùng làm việc nhé",
   "Looking for compelling content and creative strategy? Drop me a message and I'll bring your vision to life.": "Bạn đang cần nội dung cuốn hút và chiến lược sáng tạo? Nhắn mình một tin, mình sẽ giúp bạn biến ý tưởng thành thật.",
   "copy email": "chép email",
-  "copy phone": "chép số điện thoại",
   "copied": "đã chép",
   "select and copy": "bôi đen để chép",
 

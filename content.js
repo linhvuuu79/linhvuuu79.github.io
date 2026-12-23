@@ -14,7 +14,7 @@ const CONTENT = {
   available: "currently open to work",   /* dòng nhỏ dưới Portfolio ’26 */
   hint: ["[ click the charms ]", "[ tap the charms ]"],   /* gợi ý ở trang chủ: máy tính, điện thoại */
   email: "emlinh.work@gmail.com",
-  phone: "+84 858 616 919",
+  linkedin: { handle: "linh-vu79", url: "https://www.linkedin.com/in/linh-vu79" },
   threads: { handle: "@cas.ieltsbuddy", url: "https://www.threads.net/@cas.ieltsbuddy" },
   tiktok: { handle: "@caoidiboi", url: "https://www.tiktok.com/@caoidiboi" },
 

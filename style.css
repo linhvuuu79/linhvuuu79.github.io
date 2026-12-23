@@ -33,6 +33,7 @@ nav{display:flex;gap:clamp(4px,3.6vw,56px)}nav button{white-space:nowrap;min-hei
 #hot button{position:absolute;color:transparent;pointer-events:none}
 #home footer{grid-area:3/1;position:relative;z-index:3;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 26px;margin:12px var(--x) 0;padding:15px 0 20px;border-top:4px double #ffffff70;font-size:calc(15px*var(--f))}
 #home footer>*,.ways>*{text-decoration:none}#home footer>*{padding:6px 0;transition:.2s}#home footer>:is(:hover,:focus-visible){color:#ff5c7a;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}#home footer i{display:inline-block;margin-left:.35em;transition:transform .2s}#home footer a:hover i{transform:translate(3px,-3px)}
+.in{display:inline-block;width:1.15em;height:1.15em;margin-right:.5em;vertical-align:-.2em}
 /* khi không tải được ảnh móc khoá */
 .flat #gl{display:none}.flat #hot{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:20px}.flat #hot button{position:static;color:inherit;pointer-events:auto;font:700 clamp(36px,6vw,80px)/1 var(--head);letter-spacing:-.01em}.flat #hot button:hover{color:var(--hot)}.flat.work #hot{display:none}
 
