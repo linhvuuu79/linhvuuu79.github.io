@@ -11,7 +11,7 @@ const CONTENT = {
   heading: ["Branding &", "content media"],   /* góc trên bên trái, trang nào cũng có */
   city: "hanoi",
   roles: ["Portfolio ’26"],   /* chữ lớn bên phải trang chủ */
-  available: "open to work",   /* dòng nhỏ dưới Portfolio ’26 */
+  available: "currently open to work",   /* dòng nhỏ dưới Portfolio ’26 */
   hint: ["[ click the charms ]", "[ tap the charms ]"],   /* gợi ý ở trang chủ: máy tính, điện thoại */
   email: "emlinh.work@gmail.com",
   phone: "+84 858 616 919",
@@ -27,11 +27,11 @@ const CONTENT = {
     { id: "creative-hobby", name: "creative hobby", skin: "bone",   photo: "img/photo-street.jpg" }
   ],
 
-  /* ba món treo trên móc: mark là chữ trên món đó, name và note là chú thích hiện bên phải khi di chuột.
+  /* ba món treo trên móc: mark là chữ trên món đó, name và note là chú thích hiện bên phải khi di chuột; \n là xuống dòng.
      Hình ba món lấy từ ảnh trong thư mục key nên đổi mark ở đây không đổi hình. */
   charms: {
-    contact: { mark: "CONTACT",   name: "my contact",   note: "got a wild idea? i'm one message away" },
-    work:    { mark: "PORTFOLIO", name: "my portfolio", note: "proof that i don't just scroll all day" },
+    contact: { mark: "CONTACT",   name: "my contact",   note: "got a wild idea?\ni'm one message away" },
+    work:    { mark: "PORTFOLIO", name: "my portfolio", note: "proof that i don't just scroll\nall day" },
     about:   { mark: "ABOUT ME",  name: "about me",  note: "the human behind the keychain" }
   },
 
