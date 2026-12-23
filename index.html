@@ -12,7 +12,9 @@
 <link rel="icon" type="image/png" href="img/icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Jim+Nightshade&family=League+Spartan:wght@700&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link href="style.css?v=7" rel="stylesheet"></head><body>
+<link href="style.css?v=8" rel="stylesheet">
+<script>/* áp cài đặt đã lưu trước khi vẽ để trang không nháy màu */
+try { const d = document.documentElement, s = localStorage; d.dataset.look = s.getItem("theme") || "dark"; d.lang = s.getItem("lang") || "en"; d.style.setProperty("--f", s.getItem("size") || 1); } catch {}</script></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink" x="-3%" y="-10%" width="106%" height="120%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5"/><feGaussianBlur stdDeviation="1.25"/><feComponentTransfer><feFuncA type="linear" slope="7" intercept="-2.9"/></feComponentTransfer></filter><filter id="ink-s" x="-3%" y="-10%" width="106%" height="120%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".16" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale=".9"/><feGaussianBlur stdDeviation=".7"/><feComponentTransfer><feFuncA type="linear" slope="5" intercept="-1.8"/></feComponentTransfer></filter></svg>
 <div id="home">
   <header class="top"></header>
@@ -22,8 +24,9 @@
 </div>
 <dialog id="page" aria-label="Folder"><div class="top"></div><div id="sub"></div><div id="body" tabindex="-1"></div></dialog>
 <dialog id="box" aria-label="Enlarged picture"><img alt=""><p></p><div><button id="prev">previous</button><button id="next">next</button><button id="close">close</button></div></dialog>
-<script src="content.js?v=7"></script>
-<script src="pages.js?v=7"></script>
-<script src="app.js?v=7"></script>
-<script src="scene.js?v=7"></script>
+<script src="content.js?v=8"></script>
+<script src="content-vi.js?v=8"></script>
+<script src="pages.js?v=8"></script>
+<script src="app.js?v=8"></script>
+<script src="scene.js?v=8"></script>
 </body></html>

@@ -12,7 +12,6 @@ const build = async () => {
     { id: "about", px: 706, py: 247, ex: 866, ey: 522, half: 46, k: 1, side: 1, mass: 1.4, rest: -.035 }
   ].map(c => ({ ...c, a: c.rest, v: 0, turn: 0, tv: 0, big: 0, lean: Math.atan2(c.px - c.ex, c.ey - c.py) })), [cTag, cBand, cFish] = charms;
 
-  $("#hint").textContent = C.hint[touch ? 1 : 0];
   let w = 0, h = 0, dpr = 1, S = 1, ox = 0, oy = 0, lift = 0, tilt = 0, mx = 0, px = -1, py = -1, inside = false, raf = 0, prev = 0, m = view === "work" ? 1 : 0, push = 0, away = 0, ax = 0, ay = 0, flex = 0, fv = 0, lively = 0, tail = 0, tailV = 0;
   const size = () => {
     w = cv.clientWidth; h = cv.clientHeight; if (!w || !h) return; dpr = Math.min(devicePixelRatio || 1, 2.5); cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
@@ -38,7 +37,7 @@ const build = async () => {
     /* món đang chọn được giữ khi chuột đứng yên, dù nó lắc ra khỏi con trỏ: không bị rè */
     const id = charmAt(px, py), near = hot && Math.hypot(px - ax, py - ay) < 26; if (id === hot) { away = t; if (id) { ax = px; ay = py; } } else if (!near && (!hot || t - away > 110)) { nudge(id); away = t; ax = px; ay = py; } stage.style.cursor = hot ? "pointer" : "";
   };
-  addEventListener("pointermove", ev => { const nx = ev.clientX / innerWidth * 2 - 1; push += Math.max(-.4, Math.min(.4, nx - mx)); mx = nx; if (ev.pointerType === "mouse") { px = ev.clientX; py = ev.clientY; inside = $("#home").contains(ev.target) && !ev.target.closest("button,a"); } });
+  addEventListener("pointermove", ev => { const nx = ev.clientX / innerWidth * 2 - 1; push += Math.max(-.4, Math.min(.4, nx - mx)); mx = nx; if (ev.pointerType === "mouse") { px = ev.clientX; py = ev.clientY; inside = $("#home").contains(ev.target) && !ev.target.closest("button,a,#set"); } });
   document.documentElement.addEventListener("pointerleave", () => inside = false);
   let tapped = "";
   stage.addEventListener("click", ev => { if (view === "work" || page.open || ev.target.closest("button")) return; const id = inside && hot || charmAt(ev.clientX, ev.clientY); if (touch && id !== tapped) { tapped = id; if (id && on) wake().then(() => play(NOISE[id]), () => {}); return nudge(id); } if (!id) return; tapped = ""; visit(id, id === "work" ? null : rectOf(id)); });
