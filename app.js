@@ -41,7 +41,7 @@ let view = "home", hot = "", shown = "", closing = false, from = null, wakeLoop 
 const caption = id => { const k = C.charms[id]; role.classList.toggle("tell", !!k); if (k) $("#say").innerHTML = `<h2>${e(k.name)}</h2><p>${e(k.note)}</p><small>${touch ? "tap again to open" : "click to open"}</small>`; };
 const pick = id => { if (id === hot) return false; hot = id; caption(id); $("#hot").dataset.on = id; if (id) play(NOISE[id]); return true; };
 const paint = () => snd.forEach(b => { b.setAttribute("aria-pressed", on); $("span", b).textContent = on ? "sound on" : "sound off"; });
-snd.forEach(b => b.onclick = () => { on = !on; try { localStorage.setItem("sound", on ? "on" : "off"); } catch {} paint(); sing("snap"); });
+snd.forEach(b => b.onclick = () => { on = !on; try { localStorage.setItem("sound", on ? "on" : "off"); } catch {} paint(); if (!on && ac) ac.suspend(); sing("snap"); });
 for (const ev of ["pointerup", "keydown"]) addEventListener(ev, () => { if (on && (!ac || ac.state !== "running")) wake().catch(() => {}); }, true);
 const setHash = h => { try { history.replaceState(null, "", h ? "#" + h : location.pathname + location.search); } catch {} };
 const mark = () => { const id = page.open ? shown : view, at = C.folders.some(f => f.id === id) ? "work" : id; document.querySelectorAll("nav [data-to]").forEach(b => { b.classList.toggle("on", b.dataset.to === at); b.dataset.to === at ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"); }); document.querySelectorAll("#sub button").forEach(b => b.classList.toggle("on", b.dataset.to === id)); };
@@ -55,7 +55,9 @@ const fill = id => {
   page.scrollTop = 0; setHash(id); mark(); const here = $("#sub .on"); if (here) $("#sub").scrollLeft = here.offsetLeft - innerWidth / 3;
   if (!still) [...$(".file", body).children].forEach((s, k) => k < 7 && s.animate({ transform: [`translateY(${70 + k * 34}px) rotate(${k % 2 ? 2.5 : -2.5}deg)`, "none"], opacity: [0, 1] }, { duration: 560, delay: 60 + k * 60, easing: "cubic-bezier(.2,.9,.25,1)", fill: "backwards" }));
 };
-const open = (id, r) => { if (page.open) return fill(id); from = r; page.showModal(); fill(id); body.focus({ preventScroll: true }); if (r && !still) page.animate({ clipPath: [inset(r), full] }, { duration: 560, easing: "cubic-bezier(.7,0,.15,1)" }); };
+/* cuộn tới một phần trong trang, ví dụ TikTok nằm trong social media */
+const toPart = (part, soft) => { const t = part && $("#part-" + part, body); if (t) page.scrollTo({ top: $(".file", body).offsetTop + t.offsetTop - 30, behavior: soft && !still ? "smooth" : "auto" }); };
+const open = (id, r) => { if (MOVED[id]) { open(MOVED[id], r); toPart(id); const y = page.scrollTop, img = [...body.querySelectorAll("img")]; Promise.allSettled(img.map(i => i.decode())).then(() => { if (Math.abs(page.scrollTop - y) < 3) toPart(id); }); return; } if (page.open) return fill(id); from = r; page.showModal(); fill(id); body.focus({ preventScroll: true }); if (r && !still) page.animate({ clipPath: [inset(r), full] }, { duration: 560, easing: "cubic-bezier(.7,0,.15,1)" }); };
 const shut = then => {
   if (!page.open || closing) return; const end = () => { closing = false; page.close(); pick(""); if (then) go(then); else { setHash(view === "work" ? "work" : ""); mark(); } wakeLoop(); };
   sing("paper"); if (still) return end(); closing = true; wakeLoop(); const c = view === "work" && !then && $(`#folders [data-to="${shown}"]`), r = c ? c.getBoundingClientRect() : from || { top: innerHeight / 2, bottom: innerHeight / 2, left: innerWidth / 2, right: innerWidth / 2 };
@@ -69,19 +71,20 @@ const box = $("#box"); let set = [], at = 0;
 const show = i => { box.classList.remove("zoom"); at = (i + set.length) % set.length; const d = set[at].dataset; $("img", box).src = d.src; $("img", box).alt = d.cap; $("p", box).textContent = d.cap; };
 document.addEventListener("click", ev => {
   const n = ev.target.closest("[data-to]"), b = ev.target.closest("[data-src]"), c = ev.target.closest("[data-copy]");
+  const part = ev.target.closest("[data-part]"); if (part) { sing("tick"); toPart(part.dataset.part, true); }
   if (n) visit(n.dataset.to, n.getBoundingClientRect());
   if (b) { sing("paper"); set = b.closest(".wall") ? [...b.closest(".wall").children] : [b]; $("#prev").hidden = $("#next").hidden = set.length < 2; show(set.indexOf(b)); box.showModal(); }
   if (c) { sing("tick"); const t = c.dataset.copy, s = $("small", c) || c, old = s.dataset.old || (s.dataset.old = s.textContent), tell = m => { s.textContent = m; setTimeout(() => s.textContent = old, 1600); }; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => tell("copied"), () => tell(s === c ? t : "select and copy")); }
   if (ev.target === box) box.close();
 });
-document.addEventListener("pointerover", ev => { if (ev.pointerType !== "mouse") return; const b = ev.target.closest(".folder,.pic,.sheet,nav button,#sub button"); if (b && !b.contains(ev.relatedTarget)) play(b.matches(".folder,.pic") ? "paper" : b.matches(".sheet") ? "" : "tick"); });
+document.addEventListener("pointerover", ev => { if (ev.pointerType !== "mouse") return; const b = ev.target.closest(".folder,.pic,.sheet,nav button,#sub button,.jump button"); if (b && !b.contains(ev.relatedTarget)) play(b.matches(".folder,.pic") ? "paper" : b.matches(".sheet") ? "" : "tick"); });
 $("#box img").onclick = () => box.classList.toggle("zoom"); $("#prev").onclick = () => show(at - 1); $("#next").onclick = () => show(at + 1); $("#close").onclick = () => box.close();
 box.addEventListener("keydown", ev => { if (ev.key === "ArrowLeft") show(at - 1); if (ev.key === "ArrowRight") show(at + 1); });
 addEventListener("keydown", ev => { if (ev.key === "Escape" && view === "work" && !page.open && !box.open) visit("home"); });
 /* mép giấy xé: vài đường ngẫu nhiên dùng chung cho mọi tờ giấy */
 for (let v = 0; v < 4; v++) { const p = [], j = () => rnd(0, 5).toFixed(1) + "px", N = 46; for (let i = 0; i <= N; i++) p.push(`${i / N * 100}% ${j()}`); for (let i = 1; i < N; i++) p.push(`calc(100% - ${(+j().slice(0, -2) * .5).toFixed(1)}px) ${i / N * 100}%`); for (let i = N; i >= 0; i--) p.push(`${i / N * 100}% calc(100% - ${j()})`); for (let i = N - 1; i > 0; i--) p.push(`${(+j().slice(0, -2) * .5).toFixed(1)}px ${i / N * 100}%`); document.documentElement.style.setProperty("--t" + v, `polygon(${p.join(",")})`); }
 
-const route = () => { const n = location.hash.slice(1); if (find(n)) { if (n !== shown || !page.open) open(n); } else if (page.open) shut(n === "work" ? "work" : "home"); else if ((n === "work") !== (view === "work")) go(n === "work" ? "work" : "home"); };
-const first = location.hash.slice(1); paint(); go(first === "work" ? "work" : "home"); if (find(first)) open(first);
+const route = () => { const n = location.hash.slice(1); if (find(n) || MOVED[n]) { if (n !== shown || !page.open) open(n); } else if (page.open) shut(n === "work" ? "work" : "home"); else if ((n === "work") !== (view === "work")) go(n === "work" ? "work" : "home"); };
+const first = location.hash.slice(1); paint(); go(first === "work" ? "work" : "home"); if (find(first) || MOVED[first]) open(first);
 addEventListener("hashchange", route);
 window.__sounds = () => made;

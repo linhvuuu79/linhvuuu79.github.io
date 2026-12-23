@@ -17,7 +17,10 @@ const build = async () => {
   const size = () => {
     w = cv.clientWidth; h = cv.clientHeight; if (!w || !h) return; dpr = Math.min(devicePixelRatio || 1, 2.5); cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
     /* vùng nhìn thấy giữa menu và chân trang: cả chùm cao 645, rộng 545 */
-    const see = Math.max(150, h - 130); S = Math.min(see / 645, w / 545, w > 820 ? w / 1850 : 9); ox = w / 2 - 664 * S; oy = 70 + (see - 645 * S) / 2 - 98 * S; if (w < 641) oy = 70 - 94 * S;
+    const see = Math.max(150, h - 130 - (w > 640 && w < 821 ? 120 : 0)); S = Math.min(see / 645, w / 545, w > 820 ? w / 1850 : 9); ox = w / 2 - 664 * S; oy = 70 + (see - 645 * S) / 2 - 98 * S; if (w < 821) oy = 70 - 94 * S;
+    /* LINH VU và PORTFOLIO nằm trên đường giữa màn hình; chùm móc dịch nhẹ về giữa khoảng trống của hai tên */
+    const box = stage.getBoundingClientRect(), all = $("#home").getBoundingClientRect(); root.style.setProperty("--mid", all.top + all.height / 2 - box.top + "px");
+    if (w > 820) ox += (($("#who").getBoundingClientRect().left + $("#who h1").offsetWidth + role.getBoundingClientRect().left) / 2 - w / 2) * .6;
     /* gợi ý bấm nằm ở khoảng trống dưới thẻ CONTACT, sát bên trái strap */
     const d = R().top - stage.getBoundingClientRect().top; Object.assign($("#hint").style, { left: ox + (w < 641 ? 612 : 594) * S + "px", top: oy + d + 664 * S + "px" }); wakeLoop();
   };
@@ -73,7 +76,7 @@ const build = async () => {
     if ((!page.open || closing) && !(goal && m > .985)) raf = requestAnimationFrame(frame);
   };
   wakeLoop = () => { if (!raf) raf = requestAnimationFrame(frame); };
-  addEventListener("resize", size); size(); window.__spot = rectOf;
+  addEventListener("resize", size); size(); document.fonts.ready.then(size); window.__spot = rectOf;
 };
 /* nếu không tải được ảnh móc khoá thì hiện menu chữ thường */
 build().catch(err => { console.warn("The keychain pictures did not load, using the plain menu", err); root.classList.add("flat"); });

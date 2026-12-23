@@ -8,32 +8,30 @@
    ============================================================ */
 const CONTENT = {
   signature: "Linh Vu",
-  heading: ["Creative", "portfolio 26"],
+  heading: ["Branding &", "content media"],   /* góc trên bên trái, trang nào cũng có */
   city: "hanoi",
-  roles: ["Branding &", "Content", "Media"],
-  available: "available for freelance",   /* dòng nhỏ dưới Branding & Content Media */
+  roles: ["Portfolio ’26"],   /* chữ lớn bên phải trang chủ */
+  available: "open to work",   /* dòng nhỏ dưới Portfolio ’26 */
   hint: ["[ click the charms ]", "[ tap the charms ]"],   /* gợi ý ở trang chủ: máy tính, điện thoại */
   email: "emlinh.work@gmail.com",
   phone: "+84 858 616 919",
   threads: { handle: "@cas.ieltsbuddy", url: "https://www.threads.net/@cas.ieltsbuddy" },
   tiktok: { handle: "@caoidiboi", url: "https://www.tiktok.com/@caoidiboi" },
 
+  /* tên có hai từ thì mặt folder tự xuống hai dòng */
   folders: [
-    { id: "education",   name: "education",   skin: "bone",   photo: "img/neu.jpg" },
-    { id: "experience",  name: "experience",  skin: "black",  photo: "img/luce-sheet-masked.jpg" },
-    { id: "tiktok",      name: "tiktok",      skin: "wine",   photo: "img/video-vocab.jpg" },
-    { id: "top-video",   name: "top video",   skin: "silver", photo: "img/video-apply.jpg" },
-    { id: "threads",     name: "threads",     skin: "silver", photo: "img/post-vocab.jpg" },
-    { id: "skills",      name: "skills",      skin: "wine",   photo: "img/scripts.jpg" },
-    { id: "photography", name: "photography", skin: "black",  photo: "img/photo-street.jpg" },
-    { id: "design",      name: "design",      skin: "bone",   photo: "img/design-swish.jpg" }
+    { id: "education",      name: "education",      skin: "bone",   photo: "img/neu.jpg" },
+    { id: "experience",     name: "experience",     skin: "black",  photo: "img/luce-sheet-masked.jpg" },
+    { id: "social-media",   name: "social media",   skin: "wine",   photo: "img/video-vocab.jpg" },
+    { id: "skills",         name: "skills",         skin: "silver", photo: "img/scripts.jpg" },
+    { id: "creative-hobby", name: "creative hobby", skin: "bone",   photo: "img/photo-street.jpg" }
   ],
 
   /* ba món treo trên móc: mark là chữ trên món đó, name và note là chú thích hiện bên phải khi di chuột.
      Hình ba món lấy từ ảnh trong thư mục key nên đổi mark ở đây không đổi hình. */
   charms: {
-    contact: { mark: "CONTACT",   name: "contact",   note: "got a wild idea? i'm one message away" },
-    work:    { mark: "PORTFOLIO", name: "what i've done", note: "proof that i don't just scroll all day" },
+    contact: { mark: "CONTACT",   name: "my contact",   note: "got a wild idea? i'm one message away" },
+    work:    { mark: "PORTFOLIO", name: "my portfolio", note: "proof that i don't just scroll all day" },
     about:   { mark: "ABOUT ME",  name: "about me",  note: "the human behind the keychain" }
   },
 
@@ -50,11 +48,9 @@ const CONTENT = {
     title: "Education",
     photo: "img/neu.jpg", photoCredit: "Photo: Youth NEU Media",
     big: [["3.91", "GPA out of 4.0"], ["8.0", "IELTS"]],
-    items: [
-      { name: "National Economics University", lines: ["I am currently pursuing a Bachelor's degree in Public Relations at National Economics University, where I maintain a 3.91/4.0 GPA."] },
-      { name: "Language proficiency", lines: ["Vietnamese: Native", "English: Proficient - IELTS 8.0", "French: Elementary - DELF A1"] },
-      { name: "Certifications", lines: ["Effective Listening (2024)", "Project Management Communication, Stakeholders & Leadership (2025)"] }
-    ]
+    school: { name: "National Economics University", text: "I am currently pursuing a Bachelor's degree in Public Relations at National Economics University, where I maintain a 3.91/4.0 GPA." },
+    languages: [["Vietnamese", "Native"], ["English", "Proficient - IELTS 8.0"], ["French", "Elementary - DELF A1"]],
+    certifications: [["Effective Listening", "2024"], ["Project Management Communication, Stakeholders & Leadership", "2025"]]
   },
 
   experience: {
@@ -62,7 +58,7 @@ const CONTENT = {
     role: "Marketing Intern", time: "Nov 2026 - Present",
     big: [["10", "social posts written per week"], ["90%", "of client feedback positive"], ["4+", "brands served"]],
     items: [
-      ["Social content", "Write 10 social posts every week."],
+      ["Social content", "Write 10 social posts every week at LUCE."],
       ["Reels scripts", "Write scripts for client reels, from content pillars to video ideas."],
       ["Media production", "Take part in the media production stage."]
     ],
@@ -72,72 +68,65 @@ const CONTENT = {
     ]
   },
 
-  tiktok_page: {
-    title: "TikTok",
-    time: "Aug 2026 - Present",
-    big: [["602.5K", "post views in 7 days"], ["137.1K", "total likes"], ["2,833", "followers"]],
-    text: "Build a diverse content strategy covering lifestyle, self-development, and travel vlogs. Directly execute sponsored campaigns for L'Oréal, Matemade, DOL English, etc. Turned organic content into high-performing brand collaborations and viral reach.",
-    period: "Dec 8 - Dec 14, 2026",
-    metrics: [["Post views", "602.5K", "+1,886.9%"], ["Profile views", "21.5K", "+5,377.6%"], ["Likes", "75.1K", "+3,093.7%"], ["Comments", "284", "+358.1%"], ["Shares", "6.9K", "+6,138.7%"]],
-    /* lượt xem từng ngày (nghìn), đọc gần đúng từ biểu đồ TikTok Analytics */
-    days: [["Dec 8", 2], ["Dec 9", 68], ["Dec 10", 191], ["Dec 11", 183], ["Dec 12", 93], ["Dec 13", 45], ["Dec 14", 25]],
-    gallery: [["img/video-apply.jpg", "402.2K views"], ["img/video-vocab.jpg", "82.6K views"], ["img/video-reading.jpg", "43.6K views"], ["img/video-listening.jpg", "40.9K views"], ["img/video-uniqlo.jpg", "25.3K views"], ["img/video-gemini.jpg", "20K views"]],
-    steps: [
-      ["Briefing & research", "Researched recent trends and brand guidelines to identify high-converting concepts and hooks."],
-      ["Scripting & visual planning", "Wrote compelling video scripts, designed strong hooks, and engaging short-form narratives."],
-      ["Production & editing", "Filmed videos and edited dynamic visuals using CapCut, creating polished thumbnail designs."],
-      ["Brand execution", "Managed sponsored content for major brands (L'Oréal, DOL English, etc.) to maximize reach and conversion."]
-    ],
-    proof: ["img/script-table.jpg", "Video script template"]
-  },
-
-  top_video: {
-    title: "My most viewed video",
-    number: "402.2K", unit: "views on TikTok",
-    photo: "img/video-apply.jpg",
-    quote: ["“cứ apply đi”", "“chắc gì đã đỗ mà lo”"],
-    /* số view, đơn vị nghìn */
-    compare: [["Cứ apply đi", 402.2], ["IELTS yapping: tips vocab", 82.6], ["IELTS yapping: 8.5 reading", 43.6], ["IELTS yapping: 9.0 listening", 40.9], ["Sorry I can't love ya 3000", 25.3], ["Google Gemini hacks", 20]]
-  },
-
-  threads_page: {
-    title: "Threads",
-    time: "Jun 2025 - Present",
-    big: [["5,000+", "followers"], ["1M", "views"], ["7M VND", "revenue within 4 months"]],
-    text: "Built a personal service model reaching 5,000+ followers and 1 million views on Threads. Specialized in educational content, experiences, and self-development orientation. Established a personal service generating 7 million VND in revenue within 4 months.",
-    period: "A 7-day snapshot",
-    metrics: [["Views", "84,324", "+247.8%"], ["Viewers", "33,101", "+240.3%"], ["Net followers", "+126", "+2.4%"]],
-    gallery: [["img/post-task1.jpg", "1.1K likes"], ["img/post-time.jpg", "726 likes"], ["img/post-vocab.jpg", "471 likes"]],
-    steps: [
-      ["Pain point identification", "Students lacked practical strategies and suffered from IELTS learning burnout."],
-      ["Content strategy & pillars", "Established key content pillars focusing on practical tips, and authentic study motivation."],
-      ["Execution", "Wrote and published Threads posts for each pillar, turning practical IELTS tips and real study experience into short, engaging content."],
-      ["Performance optimization", "Analyzed post metrics and engagement data to revise content strategy, optimizing upcoming month's plan."]
-    ],
-    proof: ["img/scripts.jpg", "Script files"]
+  /* social media: video nổi bật nhất, rồi TikTok, rồi Threads */
+  social: {
+    title: "Social media",
+    top_video: {
+      name: "top video", title: "My most viewed video",
+      number: "402.2K", unit: "views on TikTok",
+      photo: "img/video-apply.jpg",
+      quote: ["“cứ apply đi”", "“chắc gì đã đỗ mà lo”"]
+    },
+    tiktok: {
+      name: "tiktok", title: "TikTok", time: "Aug 2026 - Present",
+      big: [["602.5K", "post views in 7 days"], ["137.1K", "total likes"], ["2,833", "followers"]],
+      text: "A diverse content strategy covering lifestyle, self-development and travel vlogs, with sponsored campaigns for L'Oréal, Matemade, DOL English, etc.",
+      period: "Dec 8 - Dec 14, 2026",
+      metrics: [["Post views", "602.5K", "+1,886.9%"], ["Profile views", "21.5K", "+5,377.6%"], ["Likes", "75.1K", "+3,093.7%"], ["Comments", "284", "+358.1%"], ["Shares", "6.9K", "+6,138.7%"]],
+      /* lượt xem từng ngày (nghìn), đọc gần đúng từ biểu đồ TikTok Analytics */
+      days: [["Dec 8", 2], ["Dec 9", 68], ["Dec 10", 191], ["Dec 11", 183], ["Dec 12", 93], ["Dec 13", 45], ["Dec 14", 25]],
+      gallery: [["img/video-vocab.jpg", "82.6K views"], ["img/video-reading.jpg", "43.6K views"], ["img/video-listening.jpg", "40.9K views"], ["img/video-uniqlo.jpg", "25.3K views"], ["img/video-gemini.jpg", "20K views"]]
+    },
+    threads: {
+      name: "threads", title: "Threads", time: "Jun 2025 - Present",
+      big: [["5,000+", "followers"], ["1M", "views"], ["7M VND", "revenue within 4 months"]],
+      text: "Educational content, experiences and self-development, built into a personal service that earned 7 million VND within 4 months.",
+      gallery: [["img/post-task1.jpg", "1.1K likes"], ["img/post-time.jpg", "726 likes"], ["img/post-vocab.jpg", "471 likes"]]
+    }
   },
 
   skills: {
-    title: "My skill",
+    title: "Skills",
+    big: [["2-3", "short-form videos per week"], ["100K+", "views on brand videos"], ["8K+", "followers on TikTok and Threads"]],
     items: [
-      ["Content creation", "Develop multi-channel strategy and scriptwriting weekly, producing 4-6 social posts/week to drive deep audience engagement."],
-      ["Media production", "Write scripts and produce 2-3 short-form videos/week, converting brand concepts into visual assets with 100K+ views for major brands."],
-      ["Brand strategy", "Craft brand identities and channel strategies, growing personal presence on TikTok/Threads to 8K+ followers with 137K+ TikTok likes."]
+      ["Content creation", "Develop multi-channel strategy and scriptwriting weekly, producing 4-6 social posts/week for my own TikTok and Threads channels to drive deep audience engagement."],
+      ["Media production", "Write scripts and produce short-form videos, converting brand concepts into visual assets for major brands."],
+      ["Brand strategy", "Craft brand identities and channel strategies, growing personal presence on TikTok/Threads with 137K+ TikTok likes."]
     ],
     tools: [["Canva", "img/canva.jpg"], ["Lightroom", "img/lightroom.jpg"], ["CapCut", "img/capcut.jpg"], ["ChatGPT", "img/chatgpt.jpg"]],
-    platforms: [["TikTok", "img/tiktok.jpg"], ["Threads", "img/threads.jpg"], ["Instagram", "img/instagram.jpg"]]
+    platforms: [["TikTok", "img/tiktok.jpg"], ["Threads", "img/threads.jpg"], ["Instagram", "img/instagram.jpg"]],
+    /* cách làm chung cho TikTok và Threads */
+    steps: [
+      ["Research", "Study trends, brand guidelines and what the audience struggles with, to find strong concepts and hooks."],
+      ["Strategy & scripting", "Set the content pillars, then write scripts, hooks and short-form narratives."],
+      ["Production", "Film, edit in CapCut, design thumbnails, and write Threads posts for each pillar."],
+      ["Launch & optimize", "Run brand content, read the post metrics, then adjust the upcoming month's plan."]
+    ],
+    proofs: [["img/script-table.jpg", "Video script template"], ["img/scripts.jpg", "Script files"]]
   },
 
-  photography: {
-    title: "Photography",
-    text: "Exploring visual storytelling through candid snapshots and streetlife frames. I love discovering unique compositions and preserving the subtle beauty of daily life.",
-    photos: [["img/photo-street.jpg", "Street life"], ["img/photo-cactus.jpg", "Cactus"], ["img/photo-bench.jpg", "On the bench"]]
-  },
-
-  design: {
-    title: "Graphic design",
-    text: "Crafting modern visual identities, layout designs, and aesthetic graphics rooted in strong conceptual storytelling. I also take on freelance design commissions.",
-    photos: [["img/design-shotcallers.jpg", "Shotcallers"], ["img/design-james.jpg", "James Chao"], ["img/design-swish.jpg", "Swish"]]
+  hobby: {
+    title: "Creative hobby",
+    photography: {
+      name: "photography", title: "Photography",
+      text: "Exploring visual storytelling through candid snapshots and streetlife frames. I love discovering unique compositions and preserving the subtle beauty of daily life.",
+      photos: [["img/photo-street.jpg", "Street life"], ["img/photo-cactus.jpg", "Cactus"], ["img/photo-bench.jpg", "On the bench"]]
+    },
+    design: {
+      name: "graphic design", title: "Graphic design",
+      text: "Crafting modern visual identities, layout designs, and aesthetic graphics rooted in strong conceptual storytelling. I also take on freelance design commissions.",
+      photos: [["img/design-shotcallers.jpg", "Shotcallers"], ["img/design-james.jpg", "James Chao"], ["img/design-swish.jpg", "Swish"]]
+    }
   },
 
   contact: {
